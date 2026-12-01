@@ -1,5 +1,10 @@
 # Maintenance plan
 
+> [!NOTE]
+> These outputs are DataCite contributions developed within the PID4NFDI project and are maintained by TIB. The linked data namespace tracks the current DataCite Metadata Schema version (4.7) and is openly licensed (CC BY 4.0).
+>
+> It is not a normative part of the DataCite Metadata Schema, and the DataCite Metadata Working Group has no plans to formally integrate it.
+
 This plan covers the DataCite linked-data vocabulary published at `https://w3id.org/tib/datacite/` and the toolkit that builds it. It says who looks after it, what routine work keeps it current, how releases are approved, and what happens if a maintainer leaves or the vocabulary is retired.
 
 The technical steps (detect, review, apply, build, publish) are already in the README. This file does not repeat them; it links to them and adds who does what and when.
