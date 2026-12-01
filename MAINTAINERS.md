@@ -4,7 +4,7 @@ People responsible for the DataCite linked-data vocabulary at `https://w3id.org/
 
 | Name | Contact | GitHub | Role |
 |---|---|---|---|
-| Sara El-Gebali | | [@selgebali](https://github.com/selgebali) | Lead maintainer |
+| Sara El-Gebali | selgebali@icloud.com| [@selgebali](https://github.com/selgebali) | Lead maintainer |
 | Torsten Kahlert | Torsten.Kahlert@tib.eu | [@kahlertt](https://github.com/kahlertt) | TIB co-maintainer |
 | Stephanie Hagemann | stephanie.Hagemann@tib.eu | [@stephw-tib](https://github.com/stephw-tib) | TIB co-maintainer |
 | Roman Baum | r.baum@leibniz-lib.de | [@rombaum](https://github.com/rombaum) | TIB co-maintainer |
