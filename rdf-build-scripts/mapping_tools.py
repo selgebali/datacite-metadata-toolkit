@@ -352,7 +352,7 @@ def projections(records, sets):
     targets = sorted({obj for _, _, obj in records} - set(graph))
     header = {
         "@id": BASE + "mappings/" + EXPORTS[0],
-        "dcterms:title": "DataCite 4.7 crosswalks (generated SKOS view)",
+        "dcterms:title": "DataCite 4.7 crosswalk (generated SKOS view)",
         "dcterms:license": {"@id": license_uri},
         "dcterms:creator": [{"@id": c} for c in creators],
         "dcterms:source": [{"@id": s} for s in set_ids],

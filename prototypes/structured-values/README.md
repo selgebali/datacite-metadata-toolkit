@@ -39,7 +39,7 @@ The published JSON-LD context made it worse. It used `@nest` for repeatable list
 - **Own nodes:** creators, contributors, titles, subjects, dates, identifiers, rights, descriptions, publishers, geolocations, funding references and related items each become a node, linked from the resource by the matching DataCite property, with the element's text in `rdf:value`.
 - **Vocabulary:** fourteen properties gained an `rdfs:range` naming their class and a `skos:scopeNote` saying where the text goes. DataCite's definitions are unchanged.
 - **Order:** creators and polygon points record their order with `schema:position`.
-- **Crosswalks:** the mapping rows keep their meaning; `mappings/rdf-paths.json` gives the SPARQL path from which a converter reads each DataCite term in this RDF.
+- **Crosswalk:** the mapping rows keep their meaning; `mappings/rdf-paths.json` gives the SPARQL path from which a converter reads each DataCite term in this RDF.
 
 ## Results
 
