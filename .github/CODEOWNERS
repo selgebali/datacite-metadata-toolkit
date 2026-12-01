@@ -1,0 +1,18 @@
+# Reviewers requested automatically for pull requests.
+# Keep in sync with MAINTAINERS.md.
+#
+# Once the TIB co-maintainer is confirmed, add their GitHub handle to the
+# lines below so that changes to published content need a second reviewer.
+
+*                         @selgebali
+
+# Content that ends up on w3id.org/tib/datacite
+/rdf-vocabulary-staging/  @selgebali
+/production-namespace/    @selgebali
+/mappings/                @selgebali
+/validation-and-conversion/shapes/  @selgebali
+
+# Governance
+/MAINTENANCE.md           @selgebali
+/MAINTAINERS.md           @selgebali
+/.github/CODEOWNERS       @selgebali
