@@ -11,7 +11,7 @@ The technical steps (detect, review, apply, build, publish) are already in the R
 | Vocabulary sources, converters, mappings, shapes, JSON Schema | [`selgebali/datacite-metadata-toolkit`](https://github.com/selgebali/datacite-metadata-toolkit) | Lead maintainer |
 | Reviewed toolkit (integration copy) | [`TIBHannover/datacite-metadata-toolkit`](https://github.com/TIBHannover/datacite-metadata-toolkit) | TIB co-maintainers |
 | Published namespace files (GitHub Pages) | [`TIBHannover/datacite`](https://github.com/TIBHannover/datacite) | TIB co-maintainers |
-| Persistent redirects for `w3id.org/tib/datacite/` | [`perma-id/w3id.org`](https://github.com/perma-id/w3id.org), `tib/datacite/.htaccess` | Maintainers listed in that directory, with the TIB administrator of the `/tib/` w3id space |
+| Persistent redirects for `w3id.org/tib/datacite/` | [`perma-id/w3id.org`](https://github.com/perma-id/w3id.org), `ids/tib/datacite/.htaccess` | Maintainers listed in that directory, with the TIB administrator of the `/tib/` w3id space |
 | Promise of stable IRIs and frozen releases | README, [Versioning model](README.md#versioning-model) | All maintainers |
 
 Changes move through these repositories in the order described in [Source and publication flow](README.md#source-and-publication-flow).
@@ -22,7 +22,7 @@ Current people are listed in [MAINTAINERS.md](MAINTAINERS.md).
 
 - **Lead maintainer.** Owns the toolkit sources, runs the release pipeline, reviews contributions and keeps this plan current.
 - **TIB co-maintainers.** Review and merge in the two TIB repositories, check that published files match the approved bundle, and are listed as contacts on the w3id record. At least one of them must hold admin or maintain rights on both TIB repositories.
-- **w3id space administrator (TIB).** Administers the `/tib/` w3id space. Is consulted when the `tib/datacite` redirect directory changes hands or is retired, but is not a vocabulary maintainer.
+- **w3id space administrator (TIB).** Administers the `/tib/` w3id space. Is consulted when the `ids/tib/datacite` redirect directory changes hands or is retired, but is not a vocabulary maintainer.
 
 **Two-person rule.** A release that changes published files needs approval from one maintainer other than its author.
 
@@ -35,7 +35,7 @@ Current people are listed in [MAINTAINERS.md](MAINTAINERS.md).
 | Check that published IRIs still resolve | Quarterly, and after every publication | Co-maintainers | Spot-check a class, a property, a vocabulary term, the current context, the current manifest, a mapping file, the shapes and the JSON Schema through `w3id.org`, with and without `Accept: text/turtle`. Compare with `CHECKSUMS.sha256` in the publication repository. |
 | Triage issues and discussions | As issues arrive | Lead and co-maintainers | Label, answer, and close an issue once it is answered or fixed. Point reporters to the issue templates. |
 | Keep CI and dependencies working | Once a year | Lead | Run the full check set in [Checks before a pull request](README.md#checks-before-a-pull-request). Update pinned GitHub Actions and Python/Node dependencies; never rebuild frozen releases to make a check pass. |
-| Review this plan, MAINTAINERS.md and the w3id contact list | Once a year | Lead and co-maintainers | Confirm the people and commitments are still accurate. Update the w3id `README.md` in `tib/datacite/` if contacts changed. |
+| Review this plan, MAINTAINERS.md and the w3id contact list | Once a year | Lead and co-maintainers | Confirm the people and commitments are still accurate. Update `ids/tib/datacite/README.md` in perma-id/w3id.org if contacts changed. |
 | Keep the README release status current | After every publication | Whoever published | Update the dated [Release status](README.md#release-status). |
 
 ## 4. Releases
@@ -54,8 +54,8 @@ Additional rules from this plan:
 
 ## 5. Redirects on w3id
 
-- The redirect rules live in `perma-id/w3id.org` under `tib/datacite/`. Any change goes through a pull request there; the w3id maintainers merge it.
-- The `tib/datacite/README.md` on w3id should list **at least two** contacts, one of them at TIB. Keep it in line with [MAINTAINERS.md](MAINTAINERS.md).
+- The redirect rules live in `perma-id/w3id.org` under `ids/tib/datacite/`. Any change goes through a pull request there; the w3id maintainers merge it.
+- The `ids/tib/datacite/README.md` on w3id should list **at least two** contacts, one of them at TIB. Keep it in line with [MAINTAINERS.md](MAINTAINERS.md).
 - When a redirect change is merged, test the affected routes and update the README release status the same week.
 
 ## 6. Continuity and handover
@@ -69,7 +69,7 @@ The vocabulary should keep resolving even if nobody is actively developing it.
 | Admin on `selgebali/datacite-metadata-toolkit` | Sara El-Gebali |
 | Admin on `TIBHannover/datacite-metadata-toolkit` | Sara El-Gebali, Stephanie Hagemann, Torsten Kahlert |
 | Admin on `TIBHannover/datacite` | Sara El-Gebali, Stephanie Hagemann, Torsten Kahlert |
-| Listed contacts in w3id `tib/datacite/README.md` | Sara El-Gebali, Torsten Kahlert, Stephanie Hagemann, Roman Baum |
+| Listed contacts in w3id `ids/tib/datacite/README.md` | Sara El-Gebali, Torsten Kahlert, Stephanie Hagemann, Roman Baum |
 
 **If a maintainer steps down,** before leaving they:
 
