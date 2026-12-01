@@ -7,7 +7,7 @@
   "@graph": [
     {
       "@id": "https://w3id.org/tib/datacite/mappings/SKOS_crosswalks.jsonld",
-      "dcterms:title": "DataCite 4.7 crosswalks (generated SKOS view)",
+      "dcterms:title": "DataCite 4.7 crosswalk (generated SKOS view)",
       "dcterms:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },

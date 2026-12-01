@@ -492,7 +492,7 @@ def build_json_from_xml(xml_str: str) -> Dict[str, Any]:
             types_obj["resourceType"] = rt_text
         if rt_general is not None:
             types_obj["resourceTypeGeneral"] = rt_general
-            # Add crosswalks
+            # Add resource type mappings
             types_obj.update(resource_type_mappings(rt_general))
     if types_obj:
         attributes["types"] = types_obj

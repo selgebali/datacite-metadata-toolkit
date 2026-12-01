@@ -30,7 +30,7 @@ Full contents: [Release status](#release-status) · [Repository layout](#reposit
 | XML-to-JSON converter | Produce a `data.attributes` document from a DataCite XML record | Validate the XML first; conversion itself is not validation |
 | JSON-to-RDF converter | Produce DataCite RDF in Turtle from REST API JSON or its attributes | Use JSON validation before conversion and SHACL afterwards |
 | SHACL shapes | Check the structure, datatypes, controlled terms and ordering of DataCite RDF | A structural RDF check, not a second full DataCite submission validator |
-| Crosswalks and conversion recipes | Review correspondences with Schema.org, DCTERMS, DCAT 3 and Wikidata | Recipes describe conditional conversion; executable exporters to these targets are not provided |
+| Crosswalk and conversion recipes | Review correspondences with Schema.org, DCTERMS, DCAT 3 and Wikidata | Recipes describe conditional conversion; executable exporters to these targets are not provided |
 | Build and publication scripts | Generate a reviewable public namespace bundle | Maintainer tools; publication is a separate PR-based step |
 
 A successful validation means the record satisfies the rules of that validator. It does not establish that the metadata is true, that an identifier resolves, or that a target crosswalk is lossless. The DCAT mappings do not establish DCAT-AP conformance.

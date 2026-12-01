@@ -2,7 +2,7 @@
   "name": "datacite-metadata-toolkit",
   "version": "0.0.0",
   "private": true,
-  "description": "DataCite Metadata Schema 4.7: RDF/JSON-LD vocabulary, SHACL shapes, a JSON Schema for REST API records, XML and JSON converters, and SKOS/JSKOS/SSSOM crosswalks to Schema.org, DCTERMS, DCAT 3, and Wikidata.",
+  "description": "DataCite Metadata Schema 4.7: RDF/JSON-LD vocabulary, SHACL shapes, a JSON Schema for REST API records, XML and JSON converters, and the SKOS/JSKOS/SSSOM crosswalk to Schema.org, DCTERMS, DCAT 3, and Wikidata.",
   "license": "Apache-2.0",
   "scripts": {
     "check:json-schema": "python3 rdf-build-scripts/build-json-schema.py --check",
