@@ -1,6 +1,9 @@
 name: Detect DataCite Release
 
 on:
+  # Quarterly check: 06:00 UTC on 2 January, April, July and October.
+  schedule:
+    - cron: '0 6 2 1,4,7,10 *'
   workflow_dispatch:
     inputs:
       version:
@@ -47,7 +50,7 @@ jobs:
             args+=(--release-date "${{ inputs.release_date }}")
           fi
 
-          node rdf-build-scripts/detect-datacite-release.js "${args[@]}"
+          node rdf-build-scripts/detect-datacite-release.js "${args[@]}" | tee detect.log
 
       - name: Verify detection artifacts
         run: |
@@ -67,6 +70,16 @@ jobs:
       - name: Add detection report to workflow summary
         run: |
           cat "$REPORT_PATH" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Flag a new DataCite release on scheduled runs
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          if grep -q "No newer official DataCite" detect.log; then
+            echo "No new DataCite release."
+          else
+            echo "::error::DataCite ${RESOLVED_VERSION} is available. Download the plan artifact from this run and start the release process in MAINTENANCE.md."
+            echo "FLAG_NEW_RELEASE=true" >> "$GITHUB_ENV"
+          fi
 
       - name: Commit plan files
         if: ${{ inputs.commit_plan_files }}
@@ -92,3 +105,7 @@ jobs:
           path: |
             ${{ env.PLAN_PATH }}
             ${{ env.REPORT_PATH }}
+
+      - name: Fail so maintainers are notified
+        if: ${{ env.FLAG_NEW_RELEASE == 'true' }}
+        run: exit 1

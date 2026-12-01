@@ -1,0 +1,15 @@
+# Reviewers requested automatically for pull requests.
+# Keep in sync with MAINTAINERS.md.
+
+*                         @selgebali
+
+# Content that ends up on w3id.org/tib/datacite
+/rdf-vocabulary-staging/  @selgebali @kahlertt @stephw-tib @rombaum
+/production-namespace/    @selgebali @kahlertt @stephw-tib @rombaum
+/mappings/                @selgebali @kahlertt @stephw-tib @rombaum
+/validation-and-conversion/shapes/  @selgebali @kahlertt @stephw-tib @rombaum
+
+# Governance
+/MAINTENANCE.md           @selgebali @kahlertt @stephw-tib @rombaum
+/MAINTAINERS.md           @selgebali @kahlertt @stephw-tib @rombaum
+/.github/CODEOWNERS       @selgebali @kahlertt @stephw-tib @rombaum
