@@ -90,7 +90,8 @@ The vocabulary should keep resolving even if nobody is actively developing it.
 If the vocabulary stops being developed (for example because DataCite publishes an official RDF vocabulary that replaces it):
 
 1. Freeze the current release: no further term or model changes.
-2. Keep `TIBHannover/datacite` published and the w3id redirects in place. Persistent identifiers must keep resolving after development ends.
-3. Add a notice to the namespace index page and README pointing to the successor vocabulary, and add `rdfs:seeAlso` or mapping links to it where a clear equivalent exists.
-4. Archive the toolkit repositories (read-only) rather than deleting them.
-5. If GitHub Pages hosting must end, move the files to another host and change the w3id redirect target, so the IRIs do not change. Agree this with the TIB w3id space administrator.
+2. Put agreements in place with DataCite, and with the TIB w3id space administrator, on how the `w3id.org/tib/datacite/` IRIs map to the official DataCite vocabulary.
+3. Once agreed, change the w3id redirect rules (a pull request to `ids/tib/datacite/` in perma-id/w3id.org) so the IRIs point to the official DataCite equivalents. IRIs without a clear equivalent keep resolving to the archived files.
+4. Keep `TIBHannover/datacite` published until the new redirects are live, so the IRIs never stop resolving during the switch.
+5. Add a notice to the namespace index page and README pointing to the official DataCite vocabulary.
+6. Archive the toolkit repositories (read-only) rather than deleting them.
