@@ -15,7 +15,7 @@ This README is the main user guide, technical reference and contribution guide. 
 | I need the RDF model or stable identifiers | [RDF model and JSON-LD context](#rdf-model-and-json-ld-context), [Namespace](#namespace-and-resolvable-iris) and [Versioning](#versioning-model) |
 | I need a crosswalk to another vocabulary | [Crosswalk mappings](#crosswalk-mappings) |
 | I want to contribute or report a problem | [Contribution guidelines](#contribution-guidelines) |
-| I maintain or publish releases | [Build and publication](#build-and-publication), [New DataCite releases](#upgrading-to-a-new-datacite-version) and [Release acceptance checklist](#release-acceptance-checklist) |
+| I maintain or publish releases | [MAINTENANCE.md](MAINTENANCE.md), [Build and publication](#build-and-publication), [New DataCite releases](#upgrading-to-a-new-datacite-version) and [Release acceptance checklist](#release-acceptance-checklist) |
 
 Full contents: [Release status](#release-status) · [Repository layout](#repository-layout) · [Version history](#version-history) · [Glossary](#key-concepts) · [References](#references) · [License](#license)
 
@@ -119,7 +119,7 @@ The current repository pointer names **4.7-r2**, which changes the structure of 
 
 **Publication baseline, checked 7 October 2026:** the public namespace points to 4.7-r2. The local correction work has been implemented; it must still complete review, integration and publication checks. Use the release checklist to record the evidence for each gate. Public contexts and shapes can therefore differ from this checkout until publication is completed. That difference is a release step, not evidence that the local fix failed.
 
-The mappings, SHACL shapes and JSON Schema have GitHub Pages backend paths. Their canonical w3id routes depend on [perma-id/w3id.org#6828](https://github.com/perma-id/w3id.org/pull/6828). While that redirect change is pending, use the backend file URLs:
+The w3id redirect change for the mappings, SHACL shapes, JSON Schema and Turtle content negotiation, [perma-id/w3id.org#6828](https://github.com/perma-id/w3id.org/pull/6828), was merged on 9 October 2026, so these files have canonical w3id addresses. The GitHub Pages backend URLs still work and are useful for checking what is actually published:
 
 - [Crosswalk guide and mappings](https://tibhannover.github.io/datacite/mappings/)
 - [4.7-r2 SHACL shapes](https://tibhannover.github.io/datacite/shapes/datacite-4.7-r2.shacl.ttl)
@@ -233,7 +233,7 @@ The JSON Schema (draft 2020-12) describes DataCite DOI records as the REST API r
 | `datacite-4.7.schema.json` (one per DataCite version) | No, once its version is no longer current | The rules of one DataCite release |
 | `datacite.schema.json` | Yes, follows the current version's rules (with its own `$id`) | The newest rules, from one stable address |
 
-Once published, both resolve at their `$id`, for example `https://w3id.org/tib/datacite/schema-profiles/datacite.schema.json` (the w3id address works after perma-id/w3id.org#6828 is merged; the files are served from `https://tibhannover.github.io/datacite/schema-profiles/`).
+Once published, both resolve at their `$id`, for example `https://w3id.org/tib/datacite/schema-profiles/datacite.schema.json` (w3id redirects to the files served from `https://tibhannover.github.io/datacite/schema-profiles/`).
 
 - **Required:** `doi`, at least one creator with a name, at least one title, `publisher`, `publicationYear` and `types.resourceTypeGeneral`, as DataCite requires for a registered DOI.
 - **Controlled values:** every controlled list (`resourceTypeGeneral`, `relationType`, `contributorType`, ...) is generated from the vocabulary files by `python3 rdf-build-scripts/build-json-schema.py`, using the spelling the REST API uses (for example `Crossref Funder ID`). When a DataCite release adds terms, the release tooling adds the vocabulary files and this script carries them into the schema; `npm run check:json-schema` fails if they disagree.
@@ -288,7 +288,7 @@ Derived and transport-only API fields such as `xml`, `url`, usage counts and tim
 | Conversion warns that an identifier has no value | Supply the real identifier or remove the incomplete entry; do not invent a value to silence the warning. |
 | Conversion warns that a key is not defined | Correct a typo, or retain an intentional extension in the source record and document its separate handling. |
 | SHACL says `Conforms: False` | Read its focus node, result path and message; correct the source JSON and regenerate RDF. |
-| A w3id download returns 404 | Check the dated release status and use the GitHub Pages backend URL for the same file while redirects are pending. |
+| A w3id download returns 404 | Check the dated release status: the file may not be published yet. Try the GitHub Pages backend URL for the same file, and report the broken w3id route if the backend file exists. |
 
 For example, this fragment is invalid:
 
@@ -471,7 +471,7 @@ Every DataCite term has a permanent IRI under `https://w3id.org/tib/datacite/`. 
 | Canonical persistent namespace | `https://w3id.org/tib/datacite/` |
 | GitHub Pages publication backend | `https://tibhannover.github.io/datacite/` |
 
-In that setup, RDF identifiers use w3id, while GitHub Pages serves the concrete files. For example, the canonical term IRI `https://w3id.org/tib/datacite/vocab/resourceTypeGeneral/Dataset` resolves through w3id to the file served at `https://tibhannover.github.io/datacite/vocab/resourceTypeGeneral/Dataset.jsonld`. A client that asks for Turtle (`Accept: text/turtle`) will get the `.ttl` file instead once perma-id/w3id.org#6828 is merged.
+In that setup, RDF identifiers use w3id, while GitHub Pages serves the concrete files. For example, the canonical term IRI `https://w3id.org/tib/datacite/vocab/resourceTypeGeneral/Dataset` resolves through w3id to the file served at `https://tibhannover.github.io/datacite/vocab/resourceTypeGeneral/Dataset.jsonld`. A client that asks for Turtle (`Accept: text/turtle`) gets the `.ttl` file instead (added by perma-id/w3id.org#6828, merged 9 October 2026).
 
 ### Shared controlled lists
 
@@ -680,8 +680,10 @@ Start generated namespace changes in a toolkit repository and rebuild the bundle
 1. Finish source review and required checks; build the exact bundle intended for publication.
 2. Integrate through the TIB toolkit fork and update the publication repository through its PR flow. Preserve its root-owned files.
 3. Check the publication tree against the intended generated-file checksums and confirm the public current manifest, context, distributions, mappings, JSON Schema and shapes correspond to the approved release.
-4. Verify concrete downloads and canonical identifiers separately. Check JSON-LD/Turtle content negotiation after the redirect change is merged; a working backend URL does not prove its w3id route works.
+4. Verify concrete downloads and canonical identifiers separately. Check JSON-LD/Turtle content negotiation through w3id; a working backend URL does not prove its w3id route works.
 5. Update the dated [release status](#release-status) only after the public checks succeed. State any remaining redirect dependency and working fallback URLs.
+
+Who maintains each repository, how often releases are checked, and what happens on handover or end of life are set out in [MAINTENANCE.md](MAINTENANCE.md).
 
 ## Release acceptance checklist
 
