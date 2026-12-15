@@ -117,7 +117,7 @@ Expect `valid` and `Conforms: True`. Continue with the next section when you nee
 
 The current repository pointer names **4.7-r2**, which changes the structure of RDF records. Queries and converters written for the original 4.7 RDF may need updating. Use `context/fullcontext-4.7.jsonld` and `dist/datacite-4.7.*` when you need that earlier structure; unversioned context and distribution files follow the current revision.
 
-**Publication baseline, checked 7 October 2026:** the public namespace points to 4.7-r2. The local correction work has been implemented; it must still complete review, integration and publication checks. Use the release checklist to record the evidence for each gate. Public contexts and shapes can therefore differ from this checkout until publication is completed. That difference is a release step, not evidence that the local fix failed.
+**Publication status, checked 15 December 2026:** the 7 October corrections have been reviewed, merged into both toolkit repositories and published. The files served by `TIBHannover/datacite` match the reviewed bundle's checksums, the published current, 4.7-r2 and original 4.7 contexts expand in RDFLib and PyLD, and the canonical w3id addresses for terms, shapes and the JSON Schema resolve to the published files. Two items remain open in the [release checklist](#release-acceptance-checklist): the one-word title correction to `mappings/SKOS_crosswalks.jsonld` (1 December) still has to be synced to the publication repository, and Turtle content negotiation through w3id still has to be checked with an `Accept: text/turtle` request.
 
 The w3id redirect change for the mappings, SHACL shapes, JSON Schema and Turtle content negotiation, [perma-id/w3id.org#6828](https://github.com/perma-id/w3id.org/pull/6828), was merged on 9 October 2026, so these files have canonical w3id addresses. The GitHub Pages backend URLs still work and are useful for checking what is actually published:
 
@@ -125,7 +125,7 @@ The w3id redirect change for the mappings, SHACL shapes, JSON Schema and Turtle 
 - [4.7-r2 SHACL shapes](https://tibhannover.github.io/datacite/shapes/datacite-4.7-r2.shacl.ttl)
 - [Current JSON Schema](https://tibhannover.github.io/datacite/schema-profiles/datacite.schema.json)
 
-The local corrections include context syntax repairs, XML preservation, identifier and polygon validation fixes, warnings for unknown JSON keys, and frozen-release protection. Completion is established by the [release checklist](#release-acceptance-checklist), not by this list of planned changes. Local quick-start commands use local artifacts; download public files only when you intend to use the published state.
+The corrections include context syntax repairs, XML preservation, identifier and polygon validation fixes, warnings for unknown JSON keys, and frozen-release protection. The evidence for each gate is recorded in the [release checklist](#release-acceptance-checklist). Local quick-start commands use local artifacts; download public files only when you intend to use the published state.
 
 ## Work with your own records
 
@@ -265,7 +265,7 @@ The earlier 4.6 profiles are kept, unmaintained, in `schema-profiles/legacy-4.6/
 - **A polygon needs at least four drawing points.** API list representations and object representations should enforce the same minimum. An optional inPolygonPoint is separate from the boundary points. DataCite also requires a closed boundary; the toolkit's minimum-count and order checks are not a full geometric validity test.
 - **Coordinates receive bounds checks in both forms.** The current schema accepts JSON numbers and numeric text and checks latitude −90 to 90 and longitude −180 to 180. Numbers use numeric constraints; accepted text uses bounded patterns. Both `91` and `"91"` are rejected as latitudes. Conversion types coordinates as `xsd:float`, and SHACL also checks the bounds. Run SHACL for either representation.
 
-These rules are implemented in the current correction checkout. The release checklist still requires passing checks and publication verification before announcing the corrected public release.
+These rules are implemented, pass the regression tests and are published in the current JSON Schema and shapes.
 
 ### Warnings and discarded fields
 
@@ -687,15 +687,15 @@ Who maintains each repository, how often releases are checked, and what happens 
 
 ## Release acceptance checklist
 
-Use these fixed gates to finish the current correction release. Do not turn this release into a new exporter or vocabulary expansion project.
+Use these fixed gates to finish the current correction release. Do not turn this release into a new exporter or vocabulary expansion project. Gates were last checked on 15 December 2026 against `main` and the files served by `TIBHannover/datacite`.
 
-- [ ] **Context interoperability:** delivered contexts expand in RDFLib and a strict JSON-LD 1.1 processor; invalid context notes are removed, including the documented 4.7 correction.
-- [ ] **Information preservation:** valid XML fixtures retain creator/contributor name languages, all polygons and inPolygonPoint values through JSON and RDF.
-- [ ] **Validation policy:** related-item titles remain required with the XSD discrepancy explained; related-item identifier type remains optional; textless descriptions are accepted; funder identifier types, polygon minima and coordinate bounds in both number/text forms are enforced.
-- [ ] **Diagnostics:** unknown JSON keys and empty identifiers warn with their source location; the beginner workflow validates JSON before conversion.
-- [ ] **Reproducibility:** relevant regressions pass, generated artifacts match, checksums verify and frozen releases are protected; intentional corrections are documented.
-- [ ] **Handoff:** the beginner walkthrough works, errors have recovery instructions, empirical claims have evidence or qualifications, dependency installation is reproducible, and code/data license texts are present.
-- [ ] **Publication:** reviewed generated files are deployed and verified; canonical/backend URL status is accurately recorded.
+- [x] **Context interoperability:** delivered contexts expand in RDFLib and a strict JSON-LD 1.1 processor; invalid context notes are removed, including the documented 4.7 correction.
+- [x] **Information preservation:** valid XML fixtures retain creator/contributor name languages, all polygons and inPolygonPoint values through JSON and RDF.
+- [x] **Validation policy:** related-item titles remain required with the XSD discrepancy explained; related-item identifier type remains optional; textless descriptions are accepted; funder identifier types, polygon minima and coordinate bounds in both number/text forms are enforced.
+- [x] **Diagnostics:** unknown JSON keys and empty identifiers warn with their source location; the beginner workflow validates JSON before conversion.
+- [x] **Reproducibility:** relevant regressions pass, generated artifacts match, checksums verify and frozen releases are protected; intentional corrections are documented.
+- [x] **Handoff:** the beginner walkthrough works, errors have recovery instructions, empirical claims have evidence or qualifications, dependency installation is reproducible, and code/data license texts are present.
+- [ ] **Publication:** reviewed generated files are deployed and verified; canonical/backend URL status is accurately recorded. *Open:* sync the 1 December title correction in `mappings/SKOS_crosswalks.jsonld` to `TIBHannover/datacite`, then confirm that a w3id term IRI requested with `Accept: text/turtle` redirects to its `.ttl` file.
 
 Check a box only with evidence. A planned fix, an unmerged PR, a current-version pointer or a passing structural check is not proof that every gate is complete. Publication differences remain a release task until the approved files are served.
 
@@ -884,14 +884,14 @@ Revision 2 of the DataCite 4.7 modelling: same terms, a new RDF shape. It is a b
 - The converter retains alternate identifiers without mistaking a distinct DOI for the record's own DOI, and normalizes string affiliations into value nodes.
 - Crosswalk recipes cover additional DCAT relationships, DCTERMS `IsSourceOf`, and Schema.org `ComputationalNotebook` mappings.
 
-Corrections prepared on 7 October 2026 bring the context and OWL files into line with the documented r2 conventions. They still follow the review/publication process; this history does not assert that every correction is already served publicly:
+Corrections prepared on 7 October 2026 bring the context and OWL files into line with the documented r2 conventions. They were reviewed, merged and published; see [Release status](#release-status) for the dated check:
 
 - `affiliationIdentifier`, `publisherIdentifier` and `funderIdentifier` are always text (`xsd:string`). Before, a value that was a web address became a link and any other value became text, so one property held two kinds of value.
 - Coordinates are typed `xsd:float` (as in the DataCite XSD) and `publicationYear` `xsd:gYear`. Before, they were numbers or text depending on how the record wrote them.
 - The OWL files declare each property as `owl:DatatypeProperty` (text and numbers) or `owl:ObjectProperty` (nodes and links). Before, every property was declared an object property, so text and numbers appeared on object properties, which OWL 2 DL does not allow and which OWL reasoners therefore reject.
 - The SHACL shapes check every controlled value against the full list of its vocabulary's terms, and check the identifier, coordinate and year datatypes.
 
-Additional local corrections in the current PR:
+Additional corrections in the same release:
 
 - Remove the two invalid `_note` entries from the current, r2 and original 4.7 contexts. The original 4.7 context is corrected in place as an explicit frozen-file exception. Removing explanatory notes repairs JSON-LD syntax without intentionally changing RDF output.
 - Preserve XML name languages, multiple polygons and interior polygon points.
